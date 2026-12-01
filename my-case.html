@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#081419">
+  <meta name="description" content="Новости и движение вашего дела в юридической практике Павла Машко.">
+  <title>Моё дело — ФАВОР СИБИРЬ</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="case.css?v=1">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="ФАВОР СИБИРЬ — на главную">
+        <span class="brand-name">ФАВОР СИБИРЬ</span>
+        <span class="brand-subtitle">юридическая практика Павла Машко</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="index.html#practice">Практика</a>
+        <a href="index.html#cases">Дела</a>
+        <a href="index.html#approach">Подход</a>
+        <a href="business.html">Бизнесу</a>
+        <a href="https://t.me/pavelmashko" target="_blank" rel="noreferrer">Блог</a>
+        <a class="case-nav-link" href="my-case.html" aria-current="page">Моё дело</a>
+      </nav>
+      <a class="header-contact" href="index.html#contact">Обсудить дело</a>
+    </div>
+  </header>
+
+  <main id="main" class="case-main">
+    <section class="case-intro shell" aria-labelledby="page-title">
+      <div class="case-intro-copy">
+        <p class="eyebrow">Информация для клиентов</p>
+        <h1 id="page-title">Моё дело</h1>
+        <p class="case-lead">Новости и движение вашего дела — в одном месте.</p>
+        <p class="case-description">Введите код, который вам передал юрист, чтобы посмотреть последние события по делу.</p>
+        <div class="case-help">
+          <span>Не знаете свой код?</span>
+          <a href="https://t.me/Favor_sibir" target="_blank" rel="noreferrer">Уточнить у юриста <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="lookup-panel">
+        <p class="lookup-kicker">Доступ по коду</p>
+        <form id="case-form" novalidate>
+          <label for="case-code">Код вашего дела</label>
+          <input id="case-code" name="code" type="text" maxlength="48" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Введите код" aria-describedby="code-hint case-message" required>
+          <p id="code-hint" class="code-hint">Код можно скопировать из сообщения юриста.</p>
+          <button id="case-submit" class="button button-primary" type="submit">Посмотреть дело <span aria-hidden="true">→</span></button>
+          <p id="case-message" class="case-message" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+        <noscript><p class="case-message">Для просмотра событий включите JavaScript в браузере.</p></noscript>
+      </div>
+    </section>
+
+    <section id="case-result" class="case-result-section shell" aria-labelledby="case-result-title" hidden>
+      <div class="case-result-heading">
+        <div>
+          <p class="eyebrow">Хронология событий</p>
+          <h2 id="case-result-title" tabindex="-1">Движение дела</h2>
+          <p id="result-code" class="result-code"></p>
+        </div>
+        <button id="case-reset" type="button" class="case-reset">Ввести другой код <span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="case-demo" class="case-demo" hidden>Это пример работы раздела. Все события в нём вымышлены.</p>
+      <ol id="case-timeline" class="case-timeline"></ol>
+      <p id="case-empty" class="case-empty" hidden>По этому делу пока нет опубликованных событий. Информация появится после обновления юристом.</p>
+      <p class="timeline-note">Последние события отображаются первыми.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><strong>ФАВОР СИБИРЬ</strong><span>Авторская юридическая практика Павла Машко</span></div>
+      <div><span>Связаться с нами</span><a href="tel:+79133761860">+7 913 376-18-60</a><a href="https://t.me/Favor_sibir" target="_blank" rel="noreferrer">Telegram @Favor_sibir</a></div>
+      <div><a href="index.html">На главную</a><a href="privacy2.html">Политика конфиденциальности</a></div>
+    </div>
+    <div class="shell footer-bottom">© 2026 ФАВОР СИБИРЬ. Информация на сайте не является публичной офертой.</div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="case-core.js?v=1"></script>
+  <script src="case.js?v=1"></script>
+</body>
+</html>

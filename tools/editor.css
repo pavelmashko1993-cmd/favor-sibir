@@ -1,0 +1,53 @@
+.editor-page [hidden] { display: none !important; }
+.editor-main { padding-block: 42px 70px; }
+.editor-main > h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.editor-instructions { max-width: 950px; color: var(--paper-soft); }
+.editor-note { color: var(--muted); font-size: .86rem; }
+.editor-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin: 26px 0 8px; }
+.editor-toolbar .button { font-size: .85rem; }
+.editor-toolbar .import-button { color: var(--paper); }
+.import-button { position: relative; overflow: hidden; }
+.import-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.import-button:focus-within { outline: 2px solid var(--copper-light); outline-offset: 3px; }
+#save-state, #editor-status { color: var(--copper-light); font-size: .86rem; }
+#editor-status { min-height: 1.6em; }
+.editor-grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); border: 1px solid var(--line); }
+.editor-sidebar { padding: 26px; border-right: 1px solid var(--line); }
+.editor-detail { min-width: 0; padding: 32px; background: var(--ink-2); }
+.editor-sidebar h2, .editor-detail h2 { font-size: 1.85rem; }
+.editor-sidebar h2 span { color: var(--muted); font: .9rem var(--sans); margin-left: 8px; }
+.editor-page h3 { font-size: 1.4rem; margin-top: 30px; }
+.editor-page label { display: block; color: var(--paper-soft); font-size: .83rem; margin-bottom: 8px; }
+.editor-page input:not([type="file"]):not([type="checkbox"]), .editor-page textarea { display: block; width: 100%; padding: 12px; color: var(--paper); border: 1px solid var(--line); border-radius: 0; background: var(--ink); font: inherit; color-scheme: dark; }
+.editor-page input:focus-visible, .editor-page textarea:focus-visible, .small-button:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 2px; }
+.editor-page textarea { resize: vertical; }
+.editor-page button:disabled { opacity: .4; cursor: default; transform: none; }
+.editor-cases { list-style: none; padding: 0; margin: 18px 0 0; max-height: 370px; overflow-y: auto; }
+.editor-cases button { width: 100%; text-align: left; padding: 13px 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--paper-soft); font: .85rem var(--sans); cursor: pointer; overflow-wrap: anywhere; }
+.editor-cases button[aria-current="true"] { color: var(--copper-light); background: var(--ink-2); border-left: 2px solid var(--copper); }
+.create-case { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 28px; }
+.create-case .button { width: 100%; margin-top: 14px; font-size: .83rem; }
+.create-case p { color: var(--muted); font-size: .75rem; margin-top: 12px; }
+.editor-code-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.editor-code-row input { flex: 1; min-width: 200px; }
+.small-button { padding: 10px 12px; border: 1px solid var(--line); background: transparent; color: var(--paper); font: .8rem var(--sans); cursor: pointer; }
+.small-button:hover { border-color: var(--copper); }
+.demo-control { margin-top: 16px; }
+.demo-control input { margin-right: 8px; accent-color: var(--copper); }
+#event-form { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 1px; }
+#event-date { max-width: 220px; margin-bottom: 18px; }
+.event-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.editor-history-heading { padding-top: 28px; border-top: 1px solid var(--line); }
+.editor-events { padding: 0; margin: 0; list-style: none; }
+.editor-events li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.editor-events time { color: var(--copper-light); font-size: .83rem; }
+.editor-events p { margin: 8px 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.editor-events .small-button { margin-right: 10px; }
+.danger-button { color: #f0b99d; }
+#delete-case { margin-top: 35px; }
+@media (max-width: 780px) {
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px; }
+  .editor-detail { padding: 24px 20px; }
+  .editor-cases { max-height: 180px; }
+}

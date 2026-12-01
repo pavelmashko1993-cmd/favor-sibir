@@ -287,3 +287,6 @@ p { margin-top: 0; }
   .contact-form { grid-template-columns: 1fr; padding: 26px 20px; }
   .contact-form label, .contact-form input, .contact-form textarea { grid-column: 1 / -1; }
 }
+
+/* Client case navigation */
+.site-nav .case-nav-link { color: var(--copper-light); white-space: nowrap; }
