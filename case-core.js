@@ -7,7 +7,7 @@
   const validDate = (date) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
     const parsed = new Date(date + 'T12:00:00Z');
-    return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date;
+    return date.slice(0,4) !== '0000' && !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date;
   };
   const formatDate = (date) => date.split('-').reverse().join('.');
   const validateData = (data) => {
@@ -23,7 +23,7 @@
         if (!event || typeof event.date !== 'string' || !validDate(event.date) || typeof event.text !== 'string' || !event.text.trim() || event.text.trim().length > 4000) throw new Error('У события должна быть корректная дата и текст от 1 до 4000 символов.');
         return { date: event.date, text: event.text.trim() };
       });
-      return { code, ...(record.demo === true ? { demo: true } : {}), events };
+      return { code, ...(record.demo === true ? { demo: true } : {}), ...(record.archived === true ? { archived: true } : {}), events };
     });
     return { version: 1, cases };
   };

@@ -16,7 +16,7 @@
     if (controller) controller.abort();
     button.disabled = false;
     button.removeAttribute('aria-busy');
-    button.textContent = 'Посмотреть дело →';
+    button.textContent = 'Посмотреть дело';
     result.hidden = true;
     timeline.replaceChildren();
     document.getElementById('result-code').textContent = '';
@@ -27,6 +27,7 @@
   document.getElementById('case-reset').addEventListener('click', () => {
     clearResult();
     input.value = '';
+    history.replaceState(null, '', location.pathname + location.search);
     input.focus();
   });
 
@@ -50,13 +51,9 @@
     button.textContent = 'Ищем дело…';
     message.textContent = '';
     try {
-      const response = await fetch(new URL('case-data.json', window.location.href), {
-        cache: 'no-store', signal: abortController.signal
-      });
-      if (!response.ok) throw new Error('Unable to load events');
-      const data = validateData(await response.json());
+      const raw = await window.FavorCaseBackend.rpc('favor_portal_lookup', {p_code: code}, false, abortController.signal);
       if (current !== requestId) return;
-      const record = data.cases.find((item) => item.code === code);
+      const record = raw ? validateData({version:1,cases:[raw]}).cases[0] : null;
       if (!record) {
         input.setAttribute('aria-invalid', 'true');
         message.textContent = 'Дело с таким кодом не найдено. Проверьте код или уточните его у юриста.';
@@ -92,8 +89,10 @@
       if (current === requestId) {
         button.disabled = false;
         button.removeAttribute('aria-busy');
-        button.textContent = 'Посмотреть дело →';
+        button.textContent = 'Посмотреть дело';
       }
     }
   });
+  const initialCode = new URLSearchParams(location.hash.slice(1)).get('code');
+  if (initialCode && validCode(normalizeCode(initialCode))) { input.value = normalizeCode(initialCode); form.requestSubmit(); }
 })();

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Дела клиентов — ФАВОР СИБИРЬ</title>
+  <link rel="icon" type="image/png" href="favicon-32x32.png">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="case-admin.css?v=2">
+</head>
+<body class="staff-page">
+  <header class="staff-header shell">
+    <a class="brand" href="index.html"><span class="brand-name">ФАВОР СИБИРЬ</span><span class="brand-subtitle">Работа с клиентскими событиями</span></a>
+    <a href="my-case.html" class="staff-public-link">Раздел клиента</a>
+    <button id="logout" class="small-button" type="button" hidden>Выйти</button>
+  </header>
+  <main class="shell staff-main">
+    <div class="staff-heading"><div><p class="eyebrow">Раздел сотрудников</p><h1>Дела клиентов</h1></div><p id="staff-email"></p></div>
+    <p id="staff-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="login-panel" class="login-panel" aria-labelledby="login-heading">
+      <h2 id="login-heading">Вход для сотрудников</h2>
+      <p>Войдите, чтобы создавать коды и публиковать события по делам.</p>
+      <form id="login-form">
+        <label for="login-email">Электронная почта</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+        <label for="login-password">Пароль</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button id="login-button" type="submit" class="button button-primary">Войти</button>
+      </form>
+      <p class="staff-note">Пароль задаётся при создании учётной записи в Supabase. Доступ выдаёт администратор.</p>
+    </section>
+
+    <section id="staff-workspace" hidden>
+      <div class="staff-tabs" role="group" aria-label="Разделы управления">
+        <button type="button" id="tab-cases" aria-pressed="true">Дела</button>
+        <button type="button" id="tab-team" aria-pressed="false" hidden>Сотрудники</button>
+      </div>
+      <div id="cases-workspace">
+        <div class="staff-toolbar">
+          <label class="small-button file-button">Перенести прежние дела<input id="import-file" type="file" accept=".json,application/json"></label>
+          <button type="button" id="export-cases" class="small-button">Скачать копию дел</button>
+          <button type="button" id="reload-list" class="small-button">Обновить список</button>
+        </div>
+        <div class="staff-grid">
+          <aside class="staff-sidebar">
+            <label for="case-filter">Найти дело по коду</label>
+            <input id="case-filter" type="search" placeholder="Введите код">
+            <label class="check-label"><input id="show-archive" type="checkbox"> Показать архив</label>
+            <p id="list-count" class="staff-note"></p>
+            <ul id="staff-cases" class="staff-cases"></ul>
+            <form id="create-case" class="new-case-form">
+              <h2>Новое дело</h2>
+              <label for="new-code">Свой код, если нужен</label>
+              <input id="new-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Автоматически">
+              <button type="submit" class="button button-outline">Создать дело</button>
+            </form>
+          </aside>
+          <section class="staff-detail" aria-labelledby="case-heading">
+            <p id="select-placeholder">Выберите дело слева или создайте новое.</p>
+            <div id="case-detail" hidden>
+              <div class="detail-heading"><div><p class="eyebrow">Клиентский доступ</p><h2 id="case-heading">Дело</h2></div><button id="refresh-case" type="button" class="small-button">Обновить дело</button></div>
+              <div class="code-actions"><input id="selected-code" readonly aria-label="Код выбранного дела"><button id="copy-code" type="button" class="small-button">Копировать код</button><button id="copy-link" type="button" class="small-button">Копировать ссылку</button></div>
+              <p id="archive-state" class="staff-note"></p>
+              <label class="check-label"><input id="record-demo" type="checkbox"> Вымышленный пример</label>
+              <form id="event-form">
+                <h3 id="event-heading">Новое событие</h3>
+                <label for="event-date">Дата события</label>
+                <input id="event-date" type="date" min="0001-01-01" max="9999-12-31" required>
+                <label for="event-text">Сообщение клиенту</label>
+                <textarea id="event-text" rows="4" maxlength="4000" required placeholder="Иск подан в суд."></textarea>
+                <p class="staff-note">Только обезличенный текст. Без фамилий, адресов, номеров судебных дел и документов.</p>
+                <div class="event-actions"><button id="save-event" type="submit" class="button button-primary">Опубликовать событие</button><button id="cancel-event" type="button" class="small-button" hidden>Отменить правку</button></div>
+              </form>
+              <h3 class="history-title">События дела</h3>
+              <p id="events-empty" class="staff-note" hidden>Событий пока нет.</p>
+              <ol id="staff-events" class="staff-events"></ol>
+              <button id="archive-case" type="button" class="small-button">Перенести в архив</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="team-workspace" class="team-workspace" hidden aria-labelledby="team-heading">
+        <h2 id="team-heading">Доступ сотрудников</h2>
+        <p>Добавьте почту сотрудника в список ниже. Учётную запись с этой почтой и паролем создайте в Supabase: Authentication → Users → Add user. При создании включите подтверждение почты (Auto Confirm User).</p>
+        <form id="member-form" class="member-form">
+          <label>Почта<input id="member-email" type="email" required autocomplete="off"></label>
+          <label>Роль<select id="member-role"><option value="editor">Юрист</option><option value="admin">Администратор</option></select></label>
+          <label class="check-label"><input id="member-enabled" type="checkbox" checked> Доступ включён</label>
+          <button type="submit" class="button button-primary">Сохранить доступ</button>
+        </form>
+        <p class="staff-note">Юрист ведёт дела и события. Администратор также выдаёт и отключает доступ сотрудников.</p>
+        <div class="table-scroll"><table><thead><tr><th>Почта</th><th>Роль</th><th>Доступ</th><th>Действие</th></tr></thead><tbody id="staff-members"></tbody></table></div>
+      </section>
+    </section>
+    <noscript>Для работы раздела включите JavaScript в браузере.</noscript>
+  </main>
+  <script src="vendor/supabase.js?v=2.120.0"></script>
+  <script src="case-config.js?v=2"></script>
+  <script src="case-backend.js?v=2"></script>
+  <script src="case-core.js?v=2"></script>
+  <script src="case-admin.js?v=2"></script>
+</body>
+</html>
